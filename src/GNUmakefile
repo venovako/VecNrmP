@@ -6,11 +6,15 @@ MACHINE=$(shell uname -m)
 ifeq ($(MACHINE),amd64)
 ARCH=x86_64
 else # !amd64
-ifeq ($(MACHINE),aarch64)
-ARCH=arm64
-else # !aarch64
+ifeq ($(MACHINE),arm64)
+ARCH=aarch64
+else # !arm64
+ifeq ($(MACHINE),powerpc)
+ARCH=ppc64le
+else # !powerpc
 ARCH=$(MACHINE)
-endif # ?aarch64
+endif # ?powerpc
+endif # ?arm64
 endif # ?amd64
 RM=rm -rfv
 include ../../libpvn/src/pvn.mk
