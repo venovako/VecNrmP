@@ -9,11 +9,7 @@ else # !amd64
 ifeq ($(MACHINE),arm64)
 ARCH=aarch64
 else # !arm64
-ifeq ($(MACHINE),powerpc)
-ARCH=ppc64le
-else # !powerpc
 ARCH=$(MACHINE)
-endif # ?powerpc
 endif # ?arm64
 endif # ?amd64
 RM=rm -rfv
